@@ -78,7 +78,9 @@ h1{font-size:clamp(50px,8.4vw,112px);line-height:.95;letter-spacing:-.035em;marg
 .card{position:relative;margin:0;container-type:inline-size;aspect-ratio:10/19;overflow:hidden;border-radius:22px;isolation:isolate}
 .card .hd{position:relative;z-index:2;margin:0;padding:9cqi 6cqi 0;text-align:center;color:var(--hdink);font:800 9.2cqi/1.08 var(--f);font-stretch:105%;letter-spacing:-.02em}
 .card .hd em{font-style:normal;color:var(--hi)}
-.device{position:absolute;left:11cqi;top:34cqi;width:78cqi;padding:2.4cqi;border-radius:11cqi;background:#111214;box-shadow:0 0 0 .5cqi #3b3d44,0 4cqi 10cqi rgb(0 0 0/.28)}
+.device{position:absolute;left:11cqi;top:34cqi;width:78cqi;padding:2.4cqi;border-radius:11cqi;background:#111214;box-shadow:0 0 0 .5cqi #3b3d44,0 4cqi 10cqi rgb(0 0 0/.28);transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--i,0) * 110ms),opacity .7s ease calc(var(--i,0) * 110ms)}
+.shots.pre .device{transform:translateY(26cqi);opacity:0}
+.card{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out}
 .device img{display:block;width:100%;height:auto;border-radius:8.6cqi}
 .tag{position:absolute;z-index:3;padding:2.6cqi 7cqi 2.6cqi 5cqi;font:800 clamp(11px,5.4cqi,17px)/1.1 var(--f);text-transform:uppercase;color:var(--tagink);background:linear-gradient(90deg,var(--t1),var(--t2));clip-path:polygon(0 0,100% 0,calc(100% - 4cqi) 100%,0 100%)}
 .tag.l{left:0;top:56%}
@@ -99,8 +101,23 @@ h1{font-size:clamp(50px,8.4vw,112px);line-height:.95;letter-spacing:-.035em;marg
 .span{position:relative;height:14px;background:var(--track)}
 .span i{position:absolute;top:0;bottom:0;left:calc(var(--s) / var(--t) * 100%);width:calc((var(--e) - var(--s)) / var(--t) * 100%);background:var(--ink)}
 .job[data-now] .span i{background:var(--red)}
+.span i{transform-origin:left center;transition:transform 1s cubic-bezier(.2,.8,.2,1) calc(var(--i,0) * 160ms)}
+.tt.pre .span i{transform:scaleX(0)}
 .game{background:#0d0b1f;color:#f1eeff}
-.game .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head body" "shots shots";gap:36px 56px}
+.game .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head body" "scene scene" "shots shots";gap:36px 56px}
+.scene{grid-area:scene;width:100%;max-height:240px;aspect-ratio:var(--ar,4/1)}
+.scene:not(.on){display:none}
+.scene svg{display:block;width:100%;height:100%}
+.gl-glow{stroke:#6fb8ff;stroke-opacity:.18;stroke-width:18;stroke-linecap:round}
+.gl{stroke:#9fd4ff;stroke-width:6;stroke-linecap:round}
+.gl-hi{stroke:#fff;stroke-opacity:.55;stroke-width:1.5;stroke-linecap:round}
+.em{fill:none;stroke:#ffd27a;stroke-width:3;stroke-linecap:round}
+.cup{fill:rgb(46 230 214/.08);stroke:#2ee6d6;stroke-width:3}
+.cupdot{fill:#2ee6d6}
+.cupglow{opacity:0;transition:opacity .3s}
+.lit .cupglow{opacity:1}
+.trail{fill:none;stroke:#ffd27a;stroke-opacity:.35;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.guide{fill:none;stroke:#ffd27a;stroke-opacity:.6;stroke-width:3;stroke-dasharray:0 10;stroke-linecap:round}
 .ghead{grid-area:head}
 .gbody{grid-area:body;align-self:end}
 .game h2{margin-bottom:12px}
@@ -128,9 +145,9 @@ h1{font-size:clamp(50px,8.4vw,112px);line-height:.95;letter-spacing:-.035em;marg
 .contact a:focus-visible{outline-color:#fff}
 .foot{padding-block:20px;font-size:14px;color:var(--grey)}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}
-@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}.card{flex:0 0 clamp(210px,58vw,300px);scroll-snap-align:start}.game .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "shots" "body"}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.now,.hl{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:0;margin-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--rule);padding-bottom:14px}}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}.card{flex:0 0 clamp(210px,58vw,300px);scroll-snap-align:start}.game .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "scene" "shots" "body"}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.now,.hl{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:0;margin-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--rule);padding-bottom:14px}}
 @media(max-width:600px){.hero-grid{grid-template-columns:minmax(0,1fr);margin-top:20px}.stats{gap:0 20px}.tt-head{grid-template-columns:minmax(0,1fr)}.tt-head>span{display:none}.job{grid-template-columns:minmax(0,1fr);gap:4px}.span{margin-top:10px}.skills{grid-template-columns:minmax(0,1fr)}.skills div{padding-right:0}.top nav{gap:0 18px}.apps a{margin-left:0;margin-right:12px}.get span{flex-basis:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.device,.span i{transition:none}}
 </style>
 </head>
 <body>
@@ -283,6 +300,7 @@ h1{font-size:clamp(50px,8.4vw,112px);line-height:.95;letter-spacing:-.035em;marg
         <div><b>16</b><span>languages, including Arabic</span></div>
       </div>
     </div>
+    <div class="scene" aria-hidden="true"><svg></svg></div>
     <div class="shots">
       <figure class="card gb"><figcaption class="hd">Draw glass. <em>Guide</em> the light.</figcaption><div class="device"><img src="assets/glimbend-home.jpg" width="600" height="1304" loading="lazy" alt="Glimbend home screen: the game's logo over a village at dusk, with Play, Levels and Settings buttons"></div><span class="tag l t">250 levels</span></figure>
       <figure class="card gb"><figcaption class="hd">Beat the <em>Ember Hollow</em> finale</figcaption><div class="device"><img src="assets/glimbend-70.jpg" width="600" height="1304" loading="lazy" alt="Level 70, The Torch: a villain with a torch beside burning rope fuses and a field of fire"></div><span class="tag r">Chapter finales</span></figure>
@@ -336,16 +354,162 @@ h1{font-size:clamp(50px,8.4vw,112px);line-height:.95;letter-spacing:-.035em;marg
 
 <script>
 {
+  const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const below = el => el.getBoundingClientRect().top > innerHeight * .9;
+  const reveal = (el, fn) => {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { threshold: .2 });
+    io.observe(el);
+  };
+
+  // Experience: scale the timeline to today, then grow the bars oldest first.
   const d = new Date();
   const months = (d.getFullYear() - 2023) * 12 + d.getMonth() - 3 + 1;
   const tt = document.querySelector('.tt');
-  if (tt && months > 33) {
-    tt.style.setProperty('--t', months);
-    const cur = tt.querySelector('[data-now]');
-    if (cur) cur.style.setProperty('--e', months);
+  if (tt) {
+    if (months > 33) {
+      tt.style.setProperty('--t', months);
+      const cur = tt.querySelector('[data-now]');
+      if (cur) cur.style.setProperty('--e', months);
+    }
+    const jobs = [...tt.querySelectorAll('.job')];
+    jobs.forEach((j, i) => j.style.setProperty('--i', jobs.length - 1 - i));
+    if (motion && below(tt)) { tt.classList.add('pre'); reveal(tt, () => tt.classList.remove('pre')); }
   }
-  const y = document.getElementById('year');
-  if (y) y.textContent = d.getFullYear();
+  const year = document.getElementById('year');
+  if (year) year.textContent = d.getFullYear();
+
+  // Results: count each figure up from 0 the first time it is seen.
+  const stats = document.querySelector('.stats');
+  if (stats && motion) {
+    const nums = [...stats.querySelectorAll('b')]
+      .map(b => ({ node: b.firstChild, end: parseInt(b.firstChild.nodeValue, 10) }))
+      .filter(n => n.end > 0);
+    const run = () => {
+      const t0 = performance.now();
+      const step = now => {
+        let busy = false;
+        nums.forEach((n, i) => {
+          const p = Math.min(1, Math.max(0, (now - t0 - i * 90) / 1100));
+          if (p < 1) busy = true;
+          n.node.nodeValue = Math.round(n.end * (1 - (1 - p) ** 3)) + '%';
+        });
+        if (busy) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    if (below(stats)) { nums.forEach(n => { n.node.nodeValue = '0%'; }); reveal(stats, run); } else run();
+  }
+
+  // Screenshot cards: phones rise into their cards; cards tilt toward the mouse.
+  document.querySelectorAll('.shots').forEach(s => {
+    [...s.children].forEach((c, i) => c.style.setProperty('--i', i));
+    if (motion && below(s)) { s.classList.add('pre'); reveal(s, () => s.classList.remove('pre')); }
+  });
+  if (motion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.card').forEach(c => {
+      c.addEventListener('pointermove', e => {
+        const r = c.getBoundingClientRect();
+        c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 10 + 'deg');
+        c.style.setProperty('--rx', ((e.clientY - r.top) / r.height - .5) * -8 + 'deg');
+      });
+      c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+    });
+  }
+
+  // Glimbend: a drop of light, simulated once with the game's 1/240 s step, then played back.
+  const scene = document.querySelector('.scene');
+  const svg = scene && scene.querySelector('svg');
+  if (svg) {
+    const simulate = L => {
+      const g = 900, dt = 1 / 240, r = L.r + 3, pts = [];
+      let x = L.emit[0], y = L.emit[1] + 16, vx = 0, vy = 0;
+      for (let i = 0; i < 240 * 8; i++) {
+        vy += g * dt; x += vx * dt; y += vy * dt;
+        for (const [ax, ay, bx, by] of L.glass) {
+          const dx = bx - ax, dy = by - ay;
+          const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)));
+          const cx = ax + dx * t, cy = ay + dy * t;
+          let nx = x - cx, ny = y - cy;
+          const dist = Math.hypot(nx, ny);
+          if (dist < r && dist > 1e-6) {
+            nx /= dist; ny /= dist; x = cx + nx * r; y = cy + ny * r;
+            const vn = vx * nx + vy * ny;
+            if (vn < 0) { vx -= vn * nx; vy -= vn * ny; }
+            vx *= 1 - .3 * dt; vy *= 1 - .3 * dt;
+          }
+        }
+        pts.push([+x.toFixed(1), +y.toFixed(1)]);
+        if (Math.hypot(x - L.cup[0], y - L.cup[1]) < L.cup[2] * .55) return { pts, hit: true };
+        if (y > L.h + 40 || x < -40 || x > L.w + 40) break;
+      }
+      return { pts, hit: false };
+    };
+    const LAYOUTS = {
+      wide: { w: 1000, h: 250, r: 7, emit: [90, 28], glass: [[50, 72, 430, 140], [470, 162, 830, 188]], cup: [901, 219, 22] },
+      narrow: { w: 400, h: 280, r: 7, emit: [62, 28], glass: [[24, 74, 260, 128], [372, 152, 140, 214]], cup: [75, 244, 22] },
+    };
+    const narrow = matchMedia('(max-width: 600px)');
+    let raf = 0, visible = false, play = () => {};
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+
+    const build = () => {
+      stop();
+      const L = narrow.matches ? LAYOUTS.narrow : LAYOUTS.wide;
+      const { pts } = simulate(L);
+      const [ex, ey] = L.emit, [cx, cy, R] = L.cup;
+      const line = ([a, b, c, e], cls, off = 0) => `<line class="${cls}" x1="${a}" y1="${b + off}" x2="${c}" y2="${e + off}"/>`;
+      const rays = [45, 135, 225, 315].map(deg => {
+        const k = deg * Math.PI / 180, c = Math.cos(k), s = Math.sin(k);
+        return `<line class="em" x1="${ex + c * 16}" y1="${ey + s * 16}" x2="${ex + c * 22}" y2="${ey + s * 22}"/>`;
+      }).join('');
+      svg.setAttribute('viewBox', `0 0 ${L.w} ${L.h}`);
+      svg.innerHTML =
+        `<defs><radialGradient id="gHalo"><stop offset="0" stop-color="#fff3c4" stop-opacity=".95"/><stop offset=".35" stop-color="#ffc94d" stop-opacity=".4"/><stop offset="1" stop-color="#ffc94d" stop-opacity="0"/></radialGradient>` +
+        `<radialGradient id="gCup"><stop offset="0" stop-color="#2ee6d6" stop-opacity=".7"/><stop offset="1" stop-color="#2ee6d6" stop-opacity="0"/></radialGradient></defs>` +
+        L.glass.map(s => line(s, 'gl-glow') + line(s, 'gl') + line(s, 'gl-hi', -1.5)).join('') +
+        `<circle class="em" cx="${ex}" cy="${ey}" r="11"/>${rays}` +
+        `<g class="cupg"><circle class="cupglow" cx="${cx}" cy="${cy}" r="${R * 2}" fill="url(#gCup)"/><circle class="cup" cx="${cx}" cy="${cy}" r="${R}"/><circle class="cupdot" cx="${cx}" cy="${cy}" r="4"/></g>` +
+        `<polyline class="trail" points=""/><polyline class="guide" points=""/>` +
+        `<g class="drop"><circle r="20" fill="url(#gHalo)"/><circle r="7" fill="#fff6dd"/></g>`;
+      scene.style.setProperty('--ar', `${L.w}/${L.h}`);
+      scene.classList.add('on');
+
+      const drop = svg.querySelector('.drop'), trail = svg.querySelector('.trail'), cup = svg.querySelector('.cupg');
+      const place = k => drop.setAttribute('transform', `translate(${pts[k][0]} ${pts[k][1]})`);
+      if (!motion) {
+        svg.querySelector('.guide').setAttribute('points', pts.filter((_, i) => i % 4 === 0).join(' '));
+        place(pts.length - 1);
+        cup.classList.add('lit');
+        return;
+      }
+      const SPEED = 1.15, HOLD = 1.4;
+      let start = 0, lit = false;
+      const tick = ts => {
+        if (!start) start = ts;
+        const secs = (ts - start) / 1000 * SPEED, k = Math.floor(secs * 240);
+        if (k < pts.length) {
+          place(k);
+          trail.setAttribute('points', pts.slice(Math.max(0, k - 48), k + 1).join(' '));
+        } else if (!lit) {
+          lit = true; cup.classList.add('lit'); drop.style.opacity = 0; trail.setAttribute('points', '');
+        }
+        if (secs > pts.length / 240 + HOLD) {
+          start = ts; lit = false; cup.classList.remove('lit'); drop.style.opacity = 1;
+        }
+        raf = requestAnimationFrame(tick);
+      };
+      place(0);
+      play = () => { if (!raf) { start = 0; raf = requestAnimationFrame(tick); } };
+      if (visible) play();
+    };
+
+    new IntersectionObserver(es => {
+      visible = es.some(e => e.isIntersecting);
+      if (visible) play(); else stop();
+    }).observe(scene);
+    build();
+    narrow.addEventListener('change', build);
+  }
 }
 </script>
 </body>
