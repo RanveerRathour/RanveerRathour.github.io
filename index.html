@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranveer Rathour</title>
+<meta name="description" content="Ranveer Rathour is a Flutter developer in Lucknow, India with 3+ years building and releasing Android and iOS apps, now a core engineer on FlickeZ.">
+<meta property="og:title" content="Ranveer Rathour, Flutter developer">
+<meta property="og:description" content="3+ years building and releasing Flutter apps for Android and iOS. Core engineer on FlickeZ, a home-services marketplace live in India and Australia.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4002b'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='20' fill='white' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+/* VOICE work: a professional site for recruiters and hiring managers
+   IDEA a Swiss railway timetable: results and career read like a departures board
+   PICTURE results board with huge hanging numerals and before/now bars on one scale
+   COLOUR white, black, signal red #e4002b, one grey; night #0e0e0e
+   TYPE Archivo width 112 weight 800 for display, Archivo for text
+   LAYOUT name across the top, intro and actions beneath, board full width; phone stacks in that order */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#5c5c5c,#a6a6a6);--rule:light-dark(#dcdcdc,#2b2b2b);--track:light-dark(#ececec,#202020);--red:light-dark(#e4002b,#ff3b5c);--f:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip;border-top:10px solid var(--ink)}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,.stat b,.role,.facts b,.mail,.me{font-family:var(--f);font-stretch:112%;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,44px);line-height:1.05;margin:0 0 24px;max-width:24ch}
+.top{padding-block:16px}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px}
+.me{text-decoration:none;font-size:17px}
+.top nav{display:flex;flex-wrap:wrap;gap:0 22px}
+.top nav a{text-decoration:none;color:var(--grey);padding-block:10px}
+.top nav a:hover{color:var(--ink)}
+.hero{padding-top:clamp(16px,3vw,40px)}
+h1{font-size:clamp(50px,8.4vw,112px);line-height:.95;letter-spacing:-.035em;margin:0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 56px;margin-top:28px;align-items:end}
+.role{font-size:clamp(22px,2.6vw,32px);line-height:1.15;margin:0 0 12px}
+.intro{margin:0;max-width:62ch}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--ink);text-decoration:none;font-weight:700}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.where{color:var(--grey);margin:14px 0 0}
+.tt-head{border-top:6px solid var(--ink);padding-block:8px;font-size:13px;color:var(--grey)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;border-top:6px solid var(--ink)}
+.stat{padding:16px 0 18px;border-bottom:1px solid var(--rule)}
+.stat b{display:block;font-size:clamp(34px,4vw,52px);line-height:1;color:var(--red);white-space:nowrap}
+.stat b small{font-size:.46em;margin-left:6px;letter-spacing:-.01em}
+.stat span{display:block;margin-top:8px;max-width:34ch}
+.job b{display:block;font-size:18px;line-height:1.3}
+.job span{color:var(--grey)}
+.note{font-size:13px;color:var(--grey);margin:12px 0 0;max-width:90ch}
+.brand{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.brand h2{margin:0}
+.logo{flex:none;width:clamp(44px,5vw,60px);height:auto;border-radius:22%}
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 56px;align-items:start}
+.now p{margin:0;font-size:18px;max-width:52ch}
+.store{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:6px solid var(--ink)}
+.facts div{padding:12px 16px 4px 0;border-right:1px solid var(--rule);margin-right:16px}
+.facts div:last-child{border-right:0;margin-right:0}
+.facts b{display:block;font-size:clamp(36px,4.4vw,56px);line-height:1;white-space:nowrap}
+.facts span{display:block;color:var(--grey);margin-top:6px}
+.ticks{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px}
+.ticks i{width:9px;height:9px;background:var(--red)}
+.hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:40px;border-top:6px solid var(--ink)}
+.hl div{padding:16px 0 20px;border-bottom:1px solid var(--rule)}
+.hl h3{margin:0 0 6px;font-size:18px}
+.hl p{margin:0;color:var(--grey);max-width:60ch}
+.shots{grid-area:shots;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.work-shots{margin-top:40px}
+.card{position:relative;margin:0;container-type:inline-size;aspect-ratio:10/19;overflow:hidden;border-radius:22px;isolation:isolate}
+.card .hd{position:relative;z-index:2;margin:0;padding:9cqi 6cqi 0;text-align:center;color:var(--hdink);font:800 9.2cqi/1.08 var(--f);font-stretch:105%;letter-spacing:-.02em}
+.card .hd em{font-style:normal;color:var(--hi)}
+.device{position:absolute;left:11cqi;top:34cqi;width:78cqi;padding:2.4cqi;border-radius:11cqi;background:#111214;box-shadow:0 0 0 .5cqi #3b3d44,0 4cqi 10cqi rgb(0 0 0/.28)}
+.device img{display:block;width:100%;height:auto;border-radius:8.6cqi}
+.tag{position:absolute;z-index:3;padding:2.6cqi 7cqi 2.6cqi 5cqi;font:800 clamp(11px,5.4cqi,17px)/1.1 var(--f);text-transform:uppercase;color:var(--tagink);background:linear-gradient(90deg,var(--t1),var(--t2));clip-path:polygon(0 0,100% 0,calc(100% - 4cqi) 100%,0 100%)}
+.tag.l{left:0;top:56%}
+.tag.t{top:27%}
+.tag.r{right:0;bottom:10%;padding:2.6cqi 5cqi 2.6cqi 7cqi;clip-path:polygon(4cqi 0,100% 0,100% 100%,0 100%)}
+.fz{--hdink:#0b2e17;--hi:#0a9a2a;--t1:#13a843;--t2:#0a7d31;--tagink:#fff;background:linear-gradient(170deg,#f2fbf4,#cdeed8)}
+.gb{--hdink:#fff;--hi:#2ee6d6;--t1:#2ee6d6;--t2:#7be495;--tagink:#0b1020;background:radial-gradient(120% 80% at 50% 0%,#2b2470,#151233 60%,#0f0c26);box-shadow:inset 0 0 0 1px #2a2550}
+.tt{--t:44}
+.tt-head,.job{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1.6fr) minmax(0,1fr);gap:8px 28px;align-items:center}
+.years{position:relative;height:20px}
+.years span{position:absolute;left:calc(var(--m) / var(--t) * 100%);border-left:1px solid var(--grey);padding-left:5px;line-height:20px}
+.job{border-top:1px solid var(--rule);padding-block:20px}
+.when{margin:0;font-weight:700;white-space:nowrap}
+.did{margin:8px 0 0;font-size:15px;max-width:68ch}
+.apps{margin:8px 0 0;font-size:15px;color:var(--grey)}
+.apps a{color:var(--ink);text-underline-offset:3px;margin-left:10px;white-space:nowrap}
+.apps a:hover{color:var(--red)}
+.span{position:relative;height:14px;background:var(--track)}
+.span i{position:absolute;top:0;bottom:0;left:calc(var(--s) / var(--t) * 100%);width:calc((var(--e) - var(--s)) / var(--t) * 100%);background:var(--ink)}
+.job[data-now] .span i{background:var(--red)}
+.game{background:#0d0b1f;color:#f1eeff}
+.game .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head body" "shots shots";gap:36px 56px}
+.ghead{grid-area:head}
+.gbody{grid-area:body;align-self:end}
+.game h2{margin-bottom:12px}
+.status{display:inline-block;margin:0 0 20px;padding:4px 10px;border:1px solid #2ee6d6;color:#2ee6d6;font-size:14px;font-weight:700}
+.lede{font-size:18px;margin:0 0 24px;max-width:56ch}
+.gfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:6px solid #2ee6d6}
+.gfacts div{padding:12px 16px 0 0}
+.gfacts b{display:block;font:800 clamp(36px,4.4vw,56px)/1 var(--f);font-stretch:112%;letter-spacing:-.02em;color:#2ee6d6}
+.gfacts span{display:block;color:#b9b3d9;margin-top:6px}
+.game ul{margin:0;padding-left:20px;color:#d9d4f2;display:grid;gap:8px;max-width:64ch}
+.game a:focus-visible{outline-color:#2ee6d6}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:6px solid var(--ink)}
+.skills div{padding:16px 24px 20px 0;border-bottom:1px solid var(--rule)}
+.skills h3{margin:0 0 6px;font-size:18px}
+.skills p{margin:0;color:var(--grey)}
+.edu{margin:20px 0 0}
+.edu b{margin-right:8px}
+.contact{background:#e4002b;color:#fff}
+.contact h2{margin-bottom:12px}
+.contact p{margin:0 0 20px;font-size:18px;max-width:60ch}
+.mail{display:inline-block;font-size:clamp(17px,4vw,52px);line-height:1.1;overflow-wrap:anywhere;text-decoration-thickness:3px;text-underline-offset:7px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.links a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid #fff;text-decoration:none;font-weight:700}
+.links a:hover{background:#fff;color:#e4002b}
+.contact a:focus-visible{outline-color:#fff}
+.foot{padding-block:20px;font-size:14px;color:var(--grey)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}.card{flex:0 0 clamp(210px,58vw,300px);scroll-snap-align:start}.game .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "shots" "body"}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.now,.hl{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:0;margin-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--rule);padding-bottom:14px}}
+@media(max-width:600px){.hero-grid{grid-template-columns:minmax(0,1fr);margin-top:20px}.stats{gap:0 20px}.tt-head{grid-template-columns:minmax(0,1fr)}.tt-head>span{display:none}.job{grid-template-columns:minmax(0,1fr);gap:4px}.span{margin-top:10px}.skills{grid-template-columns:minmax(0,1fr)}.skills div{padding-right:0}.top nav{gap:0 18px}.apps a{margin-left:0;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top band">
+  <div class="wrap">
+    <a class="me" href="#">Ranveer Rathour</a>
+    <nav aria-label="Sections">
+      <a href="#results">Results</a>
+      <a href="#work">FlickeZ</a>
+      <a href="#experience">Experience</a>
+      <a href="#glimbend">Glimbend</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero band">
+  <div class="wrap">
+    <h1>Ranveer Rathour</h1>
+    <div class="hero-grid">
+      <div>
+        <p class="role">Flutter developer for Android and iOS</p>
+        <p class="intro">I've spent 3+ years building and releasing Flutter apps. I'm a core engineer on FlickeZ, a home-services marketplace live in India and Australia, where I integrated Stripe and Razorpay payments and made app startup up to 83% faster. Before that I built three apps single-handedly, including a dog-walking platform with live GPS tracking.</p>
+      </div>
+      <div>
+        <div class="actions">
+          <a class="btn primary" href="mailto:work.ranveerrathour@gmail.com">Email me</a>
+          <a class="btn" href="Ranveer_Rathour_Resume.pdf">Download CV</a>
+          <a class="btn" href="https://www.linkedin.com/in/ranveer-rathour-flutter-dev/">LinkedIn</a>
+          <a class="btn" href="https://github.com/RanveerRathour">GitHub</a>
+        </div>
+        <p class="where">Based in Lucknow, India</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="results" class="band">
+  <div class="wrap">
+    <h2>Faster, lighter apps</h2>
+    <div class="stats">
+      <div class="stat"><b>83%<small>faster</small></b><span>iOS app startup on FlickeZ, now 275 ms</span></div>
+      <div class="stat"><b>70%<small>faster</small></b><span>Android app startup on FlickeZ, now 489 ms</span></div>
+      <div class="stat"><b>45%<small>smaller</small></b><span>Release APK size on FlickeZ</span></div>
+      <div class="stat"><b>85%<small>lower</small></b><span>Location-update latency in Platypus live walk tracking</span></div>
+      <div class="stat"><b>40%<small>less</small></b><span>Memory use in Platypus, with lazy loading and isolates</span></div>
+      <div class="stat"><b>35%<small>faster</small></b><span>Local load times in MentorHer, with Riverpod caching</span></div>
+    </div>
+    <p class="note">Startup times are P90 from Firebase Performance Monitoring, cut by parallelising initialisation, removing redundant Firebase instances and optimising heavy screens.</p>
+  </div>
+</section>
+
+<section id="work" class="band">
+  <div class="wrap">
+    <div class="brand">
+      <img class="logo" src="assets/flickez-logo.png" width="112" height="112" alt="FlickeZ app icon">
+      <h2>Now: core engineer on FlickeZ</h2>
+    </div>
+    <div class="now">
+      <div>
+        <p>FlickeZ is a home-services marketplace live in India and Australia from one codebase. I work on both FlickeZ and FlickeZ Partner, in a codebase with 46 type-safe routes and 60+ serialised models, and ship production releases to the Play Store and App Store.</p>
+        <div class="store">
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.flickez">FlickeZ on Google Play</a>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.flickez.partner">FlickeZ Partner on Google Play</a>
+        </div>
+      </div>
+      <div class="facts">
+        <div><b>70K</b><span>lines of Dart</span></div>
+        <div><b>42+</b><span>screens</span></div>
+        <div><b>75</b><span>REST integrations</span></div>
+        <div><b>12</b><span>production releases shipped</span><span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+      </div>
+    </div>
+    <div class="hl">
+      <div><h3>Payments, end to end</h3><p>Stripe and Razorpay with SetupIntent card-on-file, CustomerSheet saved-card management, pay-later and pay-on-arrival, and Apple Pay enabled per market, so returning customers don't re-enter card details.</p></div>
+      <div><h3>Two markets, one binary</h3><p>Firebase Remote Config drives market-specific screens, vendor-based currency and English and Arabic localisation across 400+ strings. Dev, staging and prod builds come from --dart-define, with fail-fast checks on live payment keys.</p></div>
+      <div><h3>Encrypted chat</h3><p>Customer and provider chat over Socket.IO with AES-256 encrypted text, image, video and document messages, on a Dio layer with an encryption interceptor, encrypted auth headers and automatic logout on 401.</p></div>
+      <div><h3>Direct booking for the India launch</h3><p>A cart-free booking flow with duplicate-booking guards, vendor approval states and WhatsApp, call and email enquiry capture, adding a second conversion path alongside cart checkout.</p></div>
+    </div>
+    <div class="shots work-shots">
+      <figure class="card fz"><figcaption class="hd">One app, <em>two</em> countries</figcaption><div class="device"><img src="assets/flickez-home.jpg" width="600" height="1304" loading="lazy" alt="FlickeZ home screen in India: search, service categories, an offer in rupees, an upcoming booking and popular services"></div><span class="tag l">Live in India</span></figure>
+      <figure class="card fz"><figcaption class="hd">Find <em>nearby</em> providers</figcaption><div class="device"><img src="assets/flickez-providers.jpg" width="600" height="1304" loading="lazy" alt="FlickeZ nearby service providers in Melbourne, each with years of experience and a New badge"></div><span class="tag r">Live in Australia</span></figure>
+      <figure class="card fz"><figcaption class="hd">Pay now, later or <em>on arrival</em></figcaption><div class="device"><img src="assets/flickez-bookings.jpg" width="600" height="1304" loading="lazy" alt="FlickeZ upcoming bookings with price, date and time, duration, booking type and payment type"></div><span class="tag l">Stripe &amp; Razorpay</span></figure>
+      <figure class="card fz"><figcaption class="hd">Saved cards, <em>no&nbsp;re&#8209;typing</em></figcaption><div class="device"><img src="assets/flickez-settings.jpg" width="600" height="1304" loading="lazy" alt="FlickeZ settings with profile, password, addresses, saved cards, favourites and support"></div><span class="tag r">Stripe card-on-file</span></figure>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="band">
+  <div class="wrap">
+    <h2>3+ years shipping Flutter apps</h2>
+    <div class="tt">
+      <div class="tt-head" aria-hidden="true">
+        <span>When</span><span>Role and product</span>
+        <div class="years"><span style="--m:0">2023</span><span style="--m:9">2024</span><span style="--m:21">2025</span><span style="--m:33">2026</span></div>
+      </div>
+      <div class="job" style="--s:33;--e:44" data-now>
+        <p class="when">Jan 2026 to now</p>
+        <div>
+          <b>Flutter Developer, Flickez Corporation</b>
+          <span>FlickeZ and FlickeZ Partner, a home-services marketplace for India and Australia. Core Flutter engineer.</span>
+          <p class="apps">On Google Play: <a href="https://play.google.com/store/apps/details?id=com.flickez">FlickeZ</a> <a href="https://play.google.com/store/apps/details?id=com.flickez.partner">FlickeZ Partner</a></p>
+        </div>
+        <div class="span"><i></i></div>
+      </div>
+      <div class="job" style="--s:26;--e:33">
+        <p class="when">Jun 2025 to Jan 2026</p>
+        <div>
+          <b>Flutter Developer, Quantalynk Technologies</b>
+          <span>Platypus for pet owners and Platypus Guardian for walkers, a dog-walking platform. Sole Flutter developer.</span>
+          <p class="did">Live walk tracking over WebSockets with walk-photo uploads and alerts when a walker pauses for more than 5 minutes, an SOS button that pushes instant alerts to the owner and support team, Razorpay subscriptions, and email OTP, mobile OTP and Apple sign-in. Clean Architecture with 20+ repositories and Riverpod.</p>
+          <p class="apps">On Google Play: <a href="https://play.google.com/store/apps/details?id=in.theplatypus.parent">Platypus</a> <a href="https://play.google.com/store/apps/details?id=in.theplatypus.guardian">Platypus Guardian</a></p>
+        </div>
+        <div class="span"><i></i></div>
+      </div>
+      <div class="job" style="--s:6;--e:26">
+        <p class="when">Oct 2023 to May 2025</p>
+        <div>
+          <b>Flutter Developer, Mobylo AI LLP</b>
+          <span>MentorHer, a mentorship platform for women, and an AI image editor. Sole Flutter developer.</span>
+          <p class="did">Mentor discovery, matching and community features, and in-app chat on Firebase with document sharing and push notifications. In the image editor: background removal, object eraser and upscaling with status polling for long-running AI jobs, Google and Apple sign-in, and in-app purchases.</p>
+        </div>
+        <div class="span"><i></i></div>
+      </div>
+      <div class="job" style="--s:0;--e:6">
+        <p class="when">Apr 2023 to Sep 2023</p>
+        <div>
+          <b>Flutter Developer Intern, Equirus Wealth</b>
+          <span>Equirus Wealth, a wealth-management app for high-net-worth clients. Team project.</span>
+          <p class="did">OTP and biometric login, PAN verification and KYC flows in line with RBI guidelines, account deletion with a 14-day grace period, a portfolio analysis dashboard, interactive onboarding and a Learn Hub of financial-literacy videos and articles.</p>
+          <p class="apps">On Google Play: <a href="https://play.google.com/store/apps/details?id=com.equirus">Equirus Wealth</a></p>
+        </div>
+        <div class="span"><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="glimbend" class="band game">
+  <div class="wrap">
+    <div class="ghead">
+      <h2>Side project: Glimbend</h2>
+      <p class="status">In internal testing on Google Play</p>
+      <p class="lede">My own puzzle game for Android and iOS. Draw lines of glass, release a drop of light and steer it into the collector with as little glass as you can.</p>
+      <div class="gfacts">
+        <div><b>250</b><span>levels</span></div>
+        <div><b>13</b><span>chapters</span></div>
+        <div><b>16</b><span>languages, including Arabic</span></div>
+      </div>
+    </div>
+    <div class="shots">
+      <figure class="card gb"><figcaption class="hd">Draw glass. <em>Guide</em> the light.</figcaption><div class="device"><img src="assets/glimbend-home.jpg" width="600" height="1304" loading="lazy" alt="Glimbend home screen: the game's logo over a village at dusk, with Play, Levels and Settings buttons"></div><span class="tag l t">250 levels</span></figure>
+      <figure class="card gb"><figcaption class="hd">Beat the <em>Ember Hollow</em> finale</figcaption><div class="device"><img src="assets/glimbend-70.jpg" width="600" height="1304" loading="lazy" alt="Level 70, The Torch: a villain with a torch beside burning rope fuses and a field of fire"></div><span class="tag r">Chapter finales</span></figure>
+      <figure class="card gb"><figcaption class="hd">Outwit the <em>clockwork</em></figcaption><div class="device"><img src="assets/glimbend-90.jpg" width="600" height="1304" loading="lazy" alt="Level 90, The Wrench: clock-hand rails turning around a brass hub held by a villain with a wrench"></div><span class="tag l">13 chapters</span></figure>
+      <figure class="card gb"><figcaption class="hd">Brew <em>potions</em> for the light</figcaption><div class="device"><img src="assets/glimbend-170.jpg" width="600" height="1304" loading="lazy" alt="Level 170, Philosopher's Stone: frost and feather potions, numbered relays and a locked lantern in an alchemist's cellar"></div><span class="tag r">Frost &amp; feather</span></figure>
+    </div>
+    <div class="gbody">
+      <ul>
+        <li>Deterministic physics: a fixed 1000 × 1600 board stepped every 1/240 s, so a level plays the same on every phone and at every frame rate.</li>
+        <li>The game loop stays out of app state and paints four repaint-isolated layers. Riverpod and go_router run the rest of the app.</li>
+        <li>Every level ships with a verified solution, which powers the hints.</li>
+        <li>Cloud save through Google Play Games, merged so the best result for each level wins.</li>
+        <li>Rewarded hints, capped interstitials behind a consent check, and ad-free as a lifetime purchase or a monthly subscription on both stores. Firebase Analytics, Crashlytics and Remote Config.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="band">
+  <div class="wrap">
+    <h2>What I work with</h2>
+    <div class="skills">
+      <div><h3>Languages and Flutter</h3><p>Dart, Java, Riverpod, BLoC, Clean Architecture, MVVM, Repository pattern, Material and Cupertino UI, localisation, build flavours with --dart-define</p></div>
+      <div><h3>Networking and real-time</h3><p>REST APIs, Dio, WebSockets, Socket.IO</p></div>
+      <div><h3>Firebase and cloud</h3><p>Auth, FCM, Crashlytics, Analytics, Performance Monitoring, Remote Config, App Distribution, AWS S3</p></div>
+      <div><h3>Payments and maps</h3><p>Stripe, Razorpay, Apple Pay, in-app purchases, Google Maps SDK, Google Places API</p></div>
+      <div><h3>Storage and security</h3><p>Hive, SQFLite, SharedPreferences, Flutter Secure Storage, AES-256 encryption</p></div>
+      <div><h3>Testing and tools</h3><p>Unit, widget and integration tests, Sentry, Git, CI/CD, Jira, Agile and Scrum</p></div>
+    </div>
+    <p class="edu"><b>Education</b>B.Tech in Computer Science Engineering, AI and ML specialisation, GLA University, Mathura, 2020 to 2024</p>
+  </div>
+</section>
+
+<section id="contact" class="band contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>I'm open to conversations about Flutter, mobile architecture and on-device AI.</p>
+    <a class="mail" href="mailto:work.ranveerrathour@gmail.com">work.ranveerrathour@gmail.com</a>
+    <div class="links">
+      <a href="Ranveer_Rathour_Resume.pdf">Download CV</a>
+      <a href="https://www.linkedin.com/in/ranveer-rathour-flutter-dev/">LinkedIn</a>
+      <a href="https://github.com/RanveerRathour">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band foot">
+  <div class="wrap"><span>© <span id="year">2026</span> Ranveer Rathour</span><span>Lucknow, India</span></div>
+</footer>
+
+<script>
+{
+  const d = new Date();
+  const months = (d.getFullYear() - 2023) * 12 + d.getMonth() - 3 + 1;
+  const tt = document.querySelector('.tt');
+  if (tt && months > 33) {
+    tt.style.setProperty('--t', months);
+    const cur = tt.querySelector('[data-now]');
+    if (cur) cur.style.setProperty('--e', months);
+  }
+  const y = document.getElementById('year');
+  if (y) y.textContent = d.getFullYear();
+}
+</script>
+</body>
+</html>
