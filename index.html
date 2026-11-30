@@ -59,14 +59,16 @@ h1{font-size:clamp(50px,8.4vw,112px);line-height:.95;letter-spacing:-.035em;marg
 .logo{flex:none;width:clamp(44px,5vw,60px);height:auto;border-radius:22%}
 .now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 56px;align-items:start}
 .now p{margin:0;font-size:18px;max-width:52ch}
-.store{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.get{display:grid;gap:10px;margin-top:22px}
+.get div{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.get span{flex:0 0 9.5em;font-weight:700}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:6px solid var(--ink)}
 .facts div{padding:12px 16px 4px 0;border-right:1px solid var(--rule);margin-right:16px}
 .facts div:last-child{border-right:0;margin-right:0}
 .facts b{display:block;font-size:clamp(36px,4.4vw,56px);line-height:1;white-space:nowrap}
 .facts span{display:block;color:var(--grey);margin-top:6px}
-.ticks{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px}
-.ticks i{width:9px;height:9px;background:var(--red)}
+.facts .ticks{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px}
+.ticks i{display:block;width:9px;height:9px;background:var(--red)}
 .hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:40px;border-top:6px solid var(--ink)}
 .hl div{padding:16px 0 20px;border-bottom:1px solid var(--rule)}
 .hl h3{margin:0 0 6px;font-size:18px}
@@ -127,7 +129,7 @@ h1{font-size:clamp(50px,8.4vw,112px);line-height:.95;letter-spacing:-.035em;marg
 .foot{padding-block:20px;font-size:14px;color:var(--grey)}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}.card{flex:0 0 clamp(210px,58vw,300px);scroll-snap-align:start}.game .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "shots" "body"}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.now,.hl{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:0;margin-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--rule);padding-bottom:14px}}
-@media(max-width:600px){.hero-grid{grid-template-columns:minmax(0,1fr);margin-top:20px}.stats{gap:0 20px}.tt-head{grid-template-columns:minmax(0,1fr)}.tt-head>span{display:none}.job{grid-template-columns:minmax(0,1fr);gap:4px}.span{margin-top:10px}.skills{grid-template-columns:minmax(0,1fr)}.skills div{padding-right:0}.top nav{gap:0 18px}.apps a{margin-left:0;margin-right:12px}}
+@media(max-width:600px){.hero-grid{grid-template-columns:minmax(0,1fr);margin-top:20px}.stats{gap:0 20px}.tt-head{grid-template-columns:minmax(0,1fr)}.tt-head>span{display:none}.job{grid-template-columns:minmax(0,1fr);gap:4px}.span{margin-top:10px}.skills{grid-template-columns:minmax(0,1fr)}.skills div{padding-right:0}.top nav{gap:0 18px}.apps a{margin-left:0;margin-right:12px}.get span{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -191,9 +193,9 @@ h1{font-size:clamp(50px,8.4vw,112px);line-height:.95;letter-spacing:-.035em;marg
     <div class="now">
       <div>
         <p>FlickeZ is a home-services marketplace live in India and Australia from one codebase. I work on both FlickeZ and FlickeZ Partner, in a codebase with 46 type-safe routes and 60+ serialised models, and ship production releases to the Play Store and App Store.</p>
-        <div class="store">
-          <a class="btn" href="https://play.google.com/store/apps/details?id=com.flickez">FlickeZ on Google Play</a>
-          <a class="btn" href="https://play.google.com/store/apps/details?id=com.flickez.partner">FlickeZ Partner on Google Play</a>
+        <div class="get">
+          <div><span>FlickeZ</span><a class="btn" href="https://play.google.com/store/apps/details?id=com.flickez">Google Play</a><a class="btn" href="https://apps.apple.com/au/app/flickez/id6743759752">App Store</a></div>
+          <div><span>FlickeZ Partner</span><a class="btn" href="https://play.google.com/store/apps/details?id=com.flickez.partner">Google Play</a><a class="btn" href="https://apps.apple.com/au/app/flickez-partner/id6744884537">App Store</a></div>
         </div>
       </div>
       <div class="facts">
@@ -232,6 +234,7 @@ h1{font-size:clamp(50px,8.4vw,112px);line-height:.95;letter-spacing:-.035em;marg
           <b>Flutter Developer, Flickez Corporation</b>
           <span>FlickeZ and FlickeZ Partner, a home-services marketplace for India and Australia. Core Flutter engineer.</span>
           <p class="apps">On Google Play: <a href="https://play.google.com/store/apps/details?id=com.flickez">FlickeZ</a> <a href="https://play.google.com/store/apps/details?id=com.flickez.partner">FlickeZ Partner</a></p>
+          <p class="apps">On the App Store: <a href="https://apps.apple.com/au/app/flickez/id6743759752">FlickeZ</a> <a href="https://apps.apple.com/au/app/flickez-partner/id6744884537">FlickeZ Partner</a></p>
         </div>
         <div class="span"><i></i></div>
       </div>
